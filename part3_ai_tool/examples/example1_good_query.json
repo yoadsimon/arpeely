@@ -1,0 +1,11 @@
+{
+  "_comment": "Example 1: Well-optimized query with partition filter",
+  "_sql": "SELECT user_id, SUM(amount) FROM transactions WHERE date >= '2024-01-01' AND date < '2024-02-01' GROUP BY user_id",
+  "totalBytesProcessed": "1288490188",
+  "statistics": {
+    "query": {
+      "referencedTables": [{"projectId": "my-project", "datasetId": "analytics", "tableId": "transactions"}],
+      "queryPlan": [{"name": "S00: Input", "steps": [{"kind": "READ", "substeps": ["Partition filter applied on _PARTITIONTIME"]}]}]
+    }
+  }
+}

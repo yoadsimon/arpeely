@@ -1,0 +1,11 @@
+{
+  "_comment": "Example 2: Problematic query - full table scan, no partition filter",
+  "_sql": "SELECT * FROM transactions WHERE user_id = 12345",
+  "totalBytesProcessed": "2528490000000",
+  "statistics": {
+    "query": {
+      "referencedTables": [{"projectId": "my-project", "datasetId": "analytics", "tableId": "transactions"}],
+      "queryPlan": [{"name": "S00: Input", "steps": [{"kind": "READ", "substeps": ["Full table scan"]}]}]
+    }
+  }
+}
